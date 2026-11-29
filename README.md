@@ -6,18 +6,17 @@ This tap currently publishes the macOS Apple Silicon cask for Raydo Desktop.
 
 ## Install Raydo Desktop
 
-```bash
-brew tap RaydoAI/raydo
-brew install --cask raydo
-```
-
-You can also install with Homebrew's fully qualified cask name:
+Requires an Apple Silicon Mac with macOS 26 or later.
 
 ```bash
-brew install --cask RaydoAI/raydo/raydo
+brew install raydoai/raydo/raydo
 ```
 
-The cask installs `Raydo.app` from the signed macOS `.dmg` distributed at `down.raydo.ai`.
+Use the full name: Homebrew does not load casks from a third-party tap until you trust them, and installing by full name trusts this one cask.
+
+The cask installs `Raydo.app` from the macOS `.dmg` distributed at `down.raydo.ai`. The app is signed with a Developer ID but is not yet notarized by Apple, so macOS blocks it the first time you open it.
+
+If `/Applications/Raydo.app` already exists from a direct download, Homebrew stops and leaves it in place.
 
 ## What Is Raydo?
 
@@ -70,16 +69,14 @@ brew uninstall --zap --cask raydo
 
 ## Maintainers
 
-The cask is generated from the Raydo Desktop install manifest:
+After a release is live, run this in the Raydo Desktop repository. It checks the published DMG against the install manifest and generates the cask:
 
 ```bash
-npm run install:generate-cask -- --manifest artifacts/install/latest-macos.json --out ../homebrew-raydo/Casks/raydo.rb
+npm run install:publish-cask
 ```
 
-Before publishing an update, verify the generated cask and push this tap:
+Then publish it to this tap:
 
 ```bash
-ruby -c Casks/raydo.rb
-git diff --check
-git push origin main
+npm run install:publish-cask -- --push
 ```
